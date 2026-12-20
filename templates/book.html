@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Book · EduSync{% endblock %}{% block content %}
+<div class="pagehead"><div><p class="eyebrow">STUDENT PORTAL</p><h1>Book an advisor</h1><p>Appointments are 30 minutes. A slot can only be booked once.</p></div><a href="/dashboard">← Dashboard</a></div>
+<form class="card formcard" method="post" action="/appointments/book"><label>Available time<select name="slot_id" required><option value="">Choose a slot</option>
+{% for s in slots %}<option value="{{s.id}}">{{s.advisor_name}} · {{s.start_time}}</option>{% endfor %}</select></label>
+<label>What would you like to discuss?<input name="topic" maxlength="250" required placeholder="e.g. Module selection for next semester"></label>
+<button {% if not slots %}disabled{% endif %}>Confirm appointment</button>{% if not slots %}<p class="muted">There are no open slots right now. Please check again later.</p>{% endif %}</form>{% endblock %}

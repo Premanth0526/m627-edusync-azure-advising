@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Admin · EduSync{% endblock %}{% block content %}
+<div class="pagehead"><div><p class="eyebrow">DEPARTMENT ADMINISTRATION</p><h1>Overview</h1><p>Department-level appointment activity.</p></div></div>
+<div class="stats">{% for label,value in [('Students',totals.students),('Advisors',totals.advisors),('Appointments',totals.appointments),('Upcoming',totals.upcoming)] %}<div class="card stat"><span>{{label}}</span><strong>{{value}}</strong></div>{% endfor %}</div>
+<section class="card"><h2>Recent appointments</h2><div class="tablewrap"><table><tr><th>Student</th><th>Advisor</th><th>Start</th><th>Topic</th><th>Status</th></tr>{% for a in appointments %}<tr><td>{{a.student_name}}</td><td>{{a.advisor_name}}</td><td>{{a.start_time}}</td><td>{{a.topic}}</td><td>{{a.status}}</td></tr>{% endfor %}</table></div></section>{% endblock %}

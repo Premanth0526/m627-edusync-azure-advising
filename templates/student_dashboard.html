@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Student dashboard · EduSync{% endblock %}{% block content %}
+<div class="pagehead"><div><p class="eyebrow">STUDENT PORTAL</p><h1>Your advising</h1><p>Keep track of upcoming conversations and past support.</p></div><a class="button" href="/appointments/new">Book an appointment +</a></div>
+<div class="card"><h2>My appointments</h2>{% if appointments %}<div class="tablewrap"><table><tr><th>Advisor</th><th>Date & time</th><th>Topic</th><th>Status</th><th></th></tr>
+{% for a in appointments %}<tr><td>{{ a.advisor_name }}</td><td>{{ a.start_time }}</td><td>{{ a.topic }}</td><td><span class="tag">{{ a.status }}</span></td><td>{% if a.status == 'booked' %}<form method="post" action="/appointments/{{a.id}}/cancel"><button class="link danger">Cancel</button></form>{% endif %}</td></tr>{% endfor %}</table></div>{% else %}<p class="muted">No appointments yet. Book an available slot to get started.</p>{% endif %}</div>{% endblock %}

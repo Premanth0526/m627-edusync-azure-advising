@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Advisor dashboard · EduSync{% endblock %}{% block content %}
+<div class="pagehead"><div><p class="eyebrow">FACULTY PORTAL</p><h1>Advisor workspace</h1><p>Publish availability and manage student consultations.</p></div></div>
+<div class="grid"><section class="card"><h2>Add availability</h2><form method="post" action="/advisor/slots" class="stack"><label>Start time<input type="datetime-local" name="start_time" required step="1800"></label><button>Add 30-minute slot</button></form></section>
+<section class="card"><h2>My availability</h2>{% for s in slots %}<div class="row"><span>{{s.start_time}}</span><span class="tag">{{'Booked' if s.is_booked else 'Open'}}</span></div>{% else %}<p class="muted">No slots published.</p>{% endfor %}</section></div>
+<section class="card"><h2>Consultations</h2>{% for a in appointments %}<div class="appointment"><div><strong>{{a.student_name}}</strong><p>{{a.start_time}} · {{a.topic}}</p><span class="tag">{{a.status}}</span></div>
+{% if a.status == 'booked' %}<form method="post" action="/appointments/{{a.id}}/notes" class="notes"><input name="notes" value="{{a.notes}}" placeholder="Private consultation notes"><button class="secondary">Save notes</button></form>{% endif %}</div>{% else %}<p class="muted">No consultations booked.</p>{% endfor %}</section>{% endblock %}
